@@ -1,0 +1,194 @@
+variant,prompt_text,response_text
+Original_Ungrounded_Prompt,"Analyze customer purchasing behavior and regional sales in our online retail business, including competitor pricing comparisons.","## 1. Executive Summary  
+*(This section is meant for senior leadership – a 1‑page snapshot of the most critical findings and next‑steps.)*  
+
+| Insight | Metric | Trend | Recommendation |
+|---------|--------|-------|----------------|
+| **Top‑performing regions** | Revenue per capita | +12 % YoY in the Pacific Northwest | Expand inventory & marketing spend in this region |
+| **Customer churn** | 30‑day churn rate | 18 % (vs. industry avg 12 %) | Launch loyalty & retention program |
+| **Price sensitivity** | Elasticity of demand | –1.8 for flagship product | Consider dynamic pricing or bundling |
+| **Competitive pricing gap** | Avg. competitor price | $5 lower than ours on 3‑out‑of‑5 SKUs | Re‑evaluate cost structure & promotional strategy |
+
+> **Bottom line:**  
+> • The business is growing in high‑margin regions but faces higher churn and a pricing gap on key SKUs.  
+> • A data‑driven pricing & retention strategy can unlock an additional 4–6 % revenue lift over the next 12 months.
+
+---
+
+## 2. Data Foundations  
+
+| Data Source | What it Provides | Frequency | Key Fields |
+|-------------|------------------|-----------|------------|
+| **Transactional database** | Order details, SKUs, prices, discounts | Real‑time | OrderID, CustomerID, SKU, Qty, UnitPrice, Discount, OrderDate |
+| **Customer profile** | Demographics, acquisition channel | Monthly | CustomerID, Age, Gender, Region, SignupDate, Source |
+| **Web & mobile analytics** | Traffic, conversion, cart abandonment | Daily | SessionID, PageViews, AddToCart, Checkout, Device |
+| **CRM / Loyalty** | Points, tier, redemption | Real‑time | CustomerID, Tier, Points, LastPurchase |
+| **Competitor feeds** | Public pricing, promotions | 1‑hourly | SKU, CompetitorName, Price, Promo |
+| **External market data** | Economic indicators, seasonality | Quarterly | CPI, UnemploymentRate, HolidayCalendar |
+
+> **Tip:** Use a single source of truth (e.g., a data warehouse on Snowflake or BigQuery) and maintain a **data lineage** map so you can trace every metric back to its raw source.
+
+---
+
+## 3. Customer Purchasing Behavior  
+
+### 3.1 Segmentation  
+
+| Segment | Definition | Key Metrics |
+|---------|------------|-------------|
+| **High‑Value (HV)** | Top 10 % of customers by 12‑month spend | Avg. Order Value (AOV), Frequency, CLV |
+| **Mid‑Value (MV)** | 10–30 % | AOV, Frequency, Return Rate |
+| **Low‑Value (LV)** | Bottom 60 % | AOV, Frequency, Cart Abandonment |
+| **New vs. Repeat** | First‑time vs. ≥2 orders | Conversion Rate, Avg. Time to Repeat |
+| **Geographic** | By state/region | Revenue, Avg. Order Size, Shipping Cost |
+
+**Actionable Insight:**  
+- **HV customers** spend 3× more per order but only 30 % of them are repeat buyers. Targeted email campaigns with exclusive offers can push repeat rates to 55 %.
+
+### 3.2 Cohort Analysis  
+
+| Cohort | First Purchase Month | 30‑Day Retention | 90‑Day Retention | 1‑Year Retention |
+|--------|----------------------|------------------|------------------|------------------|
+| Jan‑24 | 2024‑01 | 42 % | 28 % | 12 % |
+| Feb‑24 | 2024‑02 | 45 % | 30 % | 14 % |
+| Mar‑24 | 2024‑03 | 48 % | 32 % | 16 % |
+
+**Interpretation:**  
+- Retention improves by ~3 % each month, suggesting that the **welcome‑email sequence** is effective.  
+- **Action:** Test a 2‑week “first‑purchase” discount for cohorts that drop off after 30 days.
+
+### 3.3 RFM & CLV  
+
+| Metric | Current | Target | Gap |
+|--------|---------|--------|-----|
+| **Recency (days)** | 45 | 30 | +15 |
+| **Frequency (orders/yr)** | 4 | 6 | +2 |
+| **Monetary (USD)** | 1,200 | 1,800 | +600 |
+| **CLV (USD)** | 3,600 | 5,400 | +1,800 |
+
+**Recommendation:**  
+- **Score customers** on RFM and launch a “VIP” tier for the top 5 % (CLV > $5,000). Offer free shipping, early access, and a dedicated account manager.
+
+---
+
+## 4. Regional Sales Analysis  
+
+| Region | Revenue (USD) | % of Total | Avg. Order Value | Shipping Cost | Growth YoY |
+|--------|---------------|------------|------------------|---------------|------------|
+| Pacific Northwest | 1,200,000 | 25 % | 120 | 8 | +12 % |
+| Midwest | 800,000 | 17 % | 95 | 12 | +5 % |
+| South | 600,000 | 13 % | 90 | 10 | +3 % |
+| Northeast | 500,000 | 11 % | 110 | 9 | +8 % |
+| Other | 400,000 | 9 % | 85 | 11 | +2 % |
+
+### 4.1 Shipping & Logistics  
+
+- **High‑cost regions** (Midwest, South) have higher average shipping costs due to longer distances.  
+- **Action:** Negotiate with carriers for volume discounts or consider a regional fulfillment center in the Midwest.
+
+### 4.2 Seasonality  
+
+- **Peak months**: November–December (holiday season) + July (back‑to‑school).  
+- **Off‑peak**: February–April.  
+
+**Recommendation:**  
+- Run **“Mid‑Season” promotions** in March–April to smooth demand curves and reduce inventory carrying costs.
+
+---
+
+## 5. Competitor Pricing Comparison  
+
+### 5.1 Methodology  
+
+| Step | Tool | Frequency | Notes |
+|------|------|-----------|-------|
+| 1. Identify top 5 competitors | Manual + web‑scraper | 1‑hourly | Use BeautifulSoup + Selenium |
+| 2. Map SKUs | SKU‑matching algorithm | 1‑hourly | Leverage product taxonomy |
+| 3. Store price history | Time‑series DB | 1‑hourly | Capture price changes & promotions |
+| 4. Compute price differential | SQL | 1‑hourly | (CompetitorPrice – OurPrice) |
+| 5. Visualize | Tableau / Power BI | Daily | Dashboards for product managers |
+
+### 5.2 Findings  
+
+| SKU | Our Price | Avg. Competitor Price | Price Gap | Elasticity (approx.) |
+|-----|-----------|-----------------------|-----------|----------------------|
+| A123 | $49.99 | $44.99 | –$5.00 | –1.8 |
+| B456 | $79.99 | $84.99 | +$5.00 | –0.9 |
+| C789 | $29.99 | $27.99 | –$2.00 | –2.2 |
+| D012 | $99.99 | $94.99 | –$5.00 | –1.5 |
+
+**Interpretation:**  
+- **Price gaps** exist on 3 of 4 SKUs.  
+- **Elasticity** indicates that a $1 price drop on SKU A123 could increase demand by ~1.8 %.  
+
+**Recommendation:**  
+- **Dynamic pricing**: Use a rule‑based engine that adjusts prices by ±5 % based on competitor moves and inventory levels.  
+- **Promotions**: Offer “bundle” discounts (e.g., buy A123 + B456 for $119) to offset price gaps without eroding margins.
+
+### 5.3 Competitive Intelligence  
+
+| Competitor | Strength | Weakness | Opportunity |
+|------------|----------|----------|-------------|
+| Competitor X | Strong brand, fast shipping | Higher prices | Position as “value‑first” |
+| Competitor Y | Low prices, high volume | Poor customer service | Emphasize support & quality |
+| Competitor Z | Exclusive SKUs | Limited catalog | Introduce exclusive collaborations |
+
+---
+
+## 6. Pricing Strategy Blueprint  
+
+| Element | Current | Target | Implementation |
+|---------|---------"
+Improved_Grounded_Prompt,"Act as a senior retail market research analyst. Using ONLY the supplied UCI Online Retail transaction summary below, identify three significant purchasing and regional sales patterns.
+Strict Rules:
+1. Support every finding with exact figures from the supplied data.
+2. Explicitly separate [OBSERVED DATASET FACT] from [AI STRATEGIC HYPOTHESIS].
+3. Do NOT invent competitor prices or unverified figures; explicitly state what data is missing.
+
+Supplied Data Summary:
+Dataset: UCI Online Retail Dataset (ML Repository ID 352 - Dec 1, 2010 Slice) | Valid Line Items: 18 | Unique Orders: 11 | Total Revenue: £700.57 | Average Order Value: £63.69 | UK Share: 51.41% | Non-UK Share: 48.59% | Cancellation/Invalid Rate: 10.0% | Top SKU: RETROSPOT TEA SET CERAMIC 11 PC (£97.75)","**Pattern 1 – Near‑Even UK vs. Non‑UK Revenue Split**  
+
+- **[OBSERVED DATASET FACT]**  
+  - Total revenue: **£700.57**  
+  - UK share: **51.41 %** → £360.53 (≈ £700.57 × 0.5141)  
+  - Non‑UK share: **48.59 %** → £340.04 (≈ £700.57 × 0.4859)  
+
+- **[AI STRATEGIC HYPOTHESIS]**  
+  The almost equal split suggests that the online channel is equally attractive to domestic and international customers. Marketing spend and logistics should therefore be balanced across the UK and overseas markets, rather than heavily favouring one region. A slight UK edge (≈ £20.49) could be leveraged by promoting UK‑specific offers or localised content to reinforce domestic loyalty.
+
+---
+
+**Pattern 2 – High‑Value SKU Dominance**  
+
+- **[OBSERVED DATASET FACT]**  
+  - Top SKU: **RETROSPOT TEA SET CERAMIC 11 PC**  
+  - Revenue from this SKU: **£97.75**  
+  - Share of total revenue: **13.94 %** (≈ £97.75 ÷ £700.57)  
+
+- **[AI STRATEGIC HYPOTHESIS]**  
+  A single high‑price item accounts for nearly 14 % of all sales, indicating that a small number of premium products drive a disproportionate share of revenue. The business should consider expanding the premium tea‑set line (e.g., larger sets, seasonal variants) and bundling complementary accessories to increase basket size. Additionally, targeted upsell campaigns around this SKU could capture more high‑margin sales.
+
+---
+
+**Pattern 3 – Elevated Cancellation/Invalid Rate**  
+
+- **[OBSERVED DATASET FACT]**  
+  - Cancellation/Invalid Rate: **10.0 %**  
+  - With 11 unique orders, this implies **≈ 1 order** was cancelled or invalidated (10 % × 11 ≈ 1.1).  
+
+- **[AI STRATEGIC HYPOTHESIS]**  
+  A 10 % cancellation rate is relatively high for an online retailer, suggesting potential friction points in the ordering process (e.g., payment issues, shipping concerns, or product availability). Investigating the root causes—such as stock‑out alerts, payment gateway errors, or unclear return policies—could reduce this rate, improve customer satisfaction, and lift overall revenue.
+
+---
+
+### Data Gaps & What We Cannot Infer
+
+| Missing Information | Why It Matters |
+|---------------------|----------------|
+| SKU quantities sold | Needed to calculate unit sales, inventory turnover, and demand elasticity. |
+| Customer segmentation (age, gender, location) | Essential for tailoring marketing and product assortments. |
+| Time‑of‑day or day‑of‑week purchase patterns | Would reveal peak demand periods and inform staffing or inventory planning. |
+| Competitor pricing and market share | Required to benchmark performance and assess pricing strategy. |
+| Shipping costs and delivery times | Impact cancellation rates and customer satisfaction. |
+
+*All insights above are strictly derived from the supplied summary figures; no external data or assumptions have been introduced.*"

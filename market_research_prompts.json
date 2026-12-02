@@ -1,74 +1,96 @@
-[
-  {
-    "prompt": "Analyze why Gen Z shoppers abandon mobile carts during checkout.",
-    "category": "Consumer Behavior"
-  },
-  {
-    "prompt": "Identify key drivers behind repeat purchases in sustainable apparel.",
-    "category": "Consumer Behavior"
-  },
-  {
-    "prompt": "Evaluate how free shipping thresholds influence average order value.",
-    "category": "Consumer Behavior"
-  },
-  {
-    "prompt": "Examine customer price sensitivity for subscription meal kits.",
-    "category": "Consumer Behavior"
-  },
-  {
-    "prompt": "Assess how social proof and verified reviews impact first-time buyers.",
-    "category": "Consumer Behavior"
-  },
-  {
-    "prompt": "Investigate purchasing motivations among suburban families buying bulk groceries.",
-    "category": "Consumer Behavior"
-  },
-  {
-    "prompt": "Forecast demand growth for eco-friendly home goods over the next 12 months.",
-    "category": "Market Trends"
-  },
-  {
-    "prompt": "Identify emerging seasonal fashion trends in North America and Europe.",
-    "category": "Market Trends"
-  },
-  {
-    "prompt": "Analyze the shift from brick-and-mortar retail to social commerce.",
-    "category": "Market Trends"
-  },
-  {
-    "prompt": "Evaluate inflation impacts on discretionary spending in consumer electronics.",
-    "category": "Market Trends"
-  },
-  {
-    "prompt": "Track rising adoption of buy-now-pay-later services among millennials.",
-    "category": "Market Trends"
-  },
-  {
-    "prompt": "Summarize post-pandemic growth trends in at-home fitness equipment.",
-    "category": "Market Trends"
-  },
-  {
-    "prompt": "Compare pricing tiers and loyalty perks across top three athletic wear brands.",
-    "category": "Competitor Analysis"
-  },
-  {
-    "prompt": "Benchmark our delivery speed and return policy against leading online retailers.",
-    "category": "Competitor Analysis"
-  },
-  {
-    "prompt": "Identify product gaps in competitors' budget-friendly skincare lines.",
-    "category": "Competitor Analysis"
-  },
-  {
-    "prompt": "Analyze customer complaints directed at rival meal-delivery apps.",
-    "category": "Competitor Analysis"
-  },
-  {
-    "prompt": "Evaluate competitor marketing positioning in the mid-tier smart home market.",
-    "category": "Competitor Analysis"
-  },
-  {
-    "prompt": "Assess market share strengths of top regional coffee chains.",
-    "category": "Competitor Analysis"
-  }
-]
+{
+  "dataset_reference": "UCI Online Retail Dataset (ML Repository ID 352 - Dec 1, 2010 Slice)",
+  "total_prompts": 18,
+  "prompts": [
+    {
+      "id": "P01",
+      "category": "Consumer Behavior",
+      "grounded_prompt": "Using the UCI Online Retail dataset (11 orders, AOV \u00a363.69), analyze order basket behavior and note missing demographic data."
+    },
+    {
+      "id": "P02",
+      "category": "Consumer Behavior",
+      "grounded_prompt": "Evaluate the 10.0% cancellation/invalid line-item rate across 20 raw rows and propose hypotheses requiring customer survey validation."
+    },
+    {
+      "id": "P03",
+      "category": "Consumer Behavior",
+      "grounded_prompt": "Assess repeat-order concentration among 10 identified customers vs. guest checkouts."
+    },
+    {
+      "id": "P04",
+      "category": "Consumer Behavior",
+      "grounded_prompt": "Analyze giftware impulse-buying patterns in December retail transactions while separating observed data from assumptions."
+    },
+    {
+      "id": "P05",
+      "category": "Consumer Behavior",
+      "grounded_prompt": "Examine how missing CustomerID records limit individual cohort retention tracking in the UCI Online Retail dataset."
+    },
+    {
+      "id": "P06",
+      "category": "Consumer Behavior",
+      "grounded_prompt": "Evaluate purchasing velocity when average order value is \u00a363.69 across 18 line items."
+    },
+    {
+      "id": "P07",
+      "category": "Market Trends",
+      "grounded_prompt": "Analyze domestic vs. international demand given 51.41% UK revenue share and 48.59% non-UK share."
+    },
+    {
+      "id": "P08",
+      "category": "Market Trends",
+      "grounded_prompt": "Identify seasonal holiday demand indicators in early-December retail orders and explain why multi-month data is needed."
+    },
+    {
+      "id": "P09",
+      "category": "Market Trends",
+      "grounded_prompt": "Evaluate revenue concentration in top gift SKU 'RETROSPOT TEA SET CERAMIC 11 PC' (\u00a397.75) vs. long-tail items."
+    },
+    {
+      "id": "P10",
+      "category": "Market Trends",
+      "grounded_prompt": "Assess cross-border e-commerce expansion readiness using the top 5 country revenue breakdown."
+    },
+    {
+      "id": "P11",
+      "category": "Market Trends",
+      "grounded_prompt": "Analyze unit-price sensitivity across bulk wholesale orders vs. single-unit consumer purchases."
+    },
+    {
+      "id": "P12",
+      "category": "Market Trends",
+      "grounded_prompt": "Determine what additional longitudinal KPIs are required to forecast Q1 post-holiday revenue contraction."
+    },
+    {
+      "id": "P13",
+      "category": "Competitor Analysis",
+      "grounded_prompt": "Benchmark our \u00a363.69 average order value against mid-market online gift retailers while flagging missing competitor pricing data."
+    },
+    {
+      "id": "P14",
+      "category": "Competitor Analysis",
+      "grounded_prompt": "Evaluate product differentiation opportunities for seasonal home-decor SKUs without inventing unverified competitor prices."
+    },
+    {
+      "id": "P15",
+      "category": "Competitor Analysis",
+      "grounded_prompt": "Assess international shipping competitiveness in European markets representing 48.59% of current revenue."
+    },
+    {
+      "id": "P16",
+      "category": "Competitor Analysis",
+      "grounded_prompt": "Compare wholesale bulk-discount positioning vs. direct-to-consumer pricing using observed unit prices."
+    },
+    {
+      "id": "P17",
+      "category": "Competitor Analysis",
+      "grounded_prompt": "Identify fulfillment and return-reduction advantages needed to lower the observed cancellation rate."
+    },
+    {
+      "id": "P18",
+      "category": "Competitor Analysis",
+      "grounded_prompt": "Specify external market intelligence required before launching region-specific promotional pricing."
+    }
+  ]
+}

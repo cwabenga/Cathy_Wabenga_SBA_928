@@ -1,0 +1,60 @@
+{
+  "dataset_name": "UCI Online Retail Dataset (ML Repository ID 352 - Dec 1, 2010 Slice)",
+  "source_url": "https://uci.edu",
+  "total_raw_rows": 20,
+  "valid_line_items": 18,
+  "cancelled_or_invalid_rows": 2,
+  "cancellation_rate_pct": 10.0,
+  "unique_orders": 11,
+  "unique_identified_customers": 10,
+  "total_revenue_gbp": 700.57,
+  "average_order_value_gbp": 63.69,
+  "uk_revenue_share_pct": 51.41,
+  "non_uk_revenue_share_pct": 48.59,
+  "top_5_products_by_revenue": [
+    {
+      "description": "RETROSPOT TEA SET CERAMIC 11 PC",
+      "revenue_gbp": 97.75
+    },
+    {
+      "description": "ALARM CLOCK BAKELIKE PINK",
+      "revenue_gbp": 90.0
+    },
+    {
+      "description": "ALARM CLOCK BAKELIKE RED",
+      "revenue_gbp": 90.0
+    },
+    {
+      "description": "ASSORTED COLOUR BIRD ORNAMENT",
+      "revenue_gbp": 54.08
+    },
+    {
+      "description": "CHRISTMAS LIGHTS 10 REINDEER",
+      "revenue_gbp": 51.0
+    }
+  ],
+  "top_5_countries_by_revenue": [
+    {
+      "country": "United Kingdom",
+      "revenue_gbp": 360.17
+    },
+    {
+      "country": "France",
+      "revenue_gbp": 210.0
+    },
+    {
+      "country": "Australia",
+      "revenue_gbp": 90.6
+    },
+    {
+      "country": "EIRE",
+      "revenue_gbp": 39.8
+    }
+  ],
+  "known_limitations": [
+    "Single-day snapshot (2010-12-01) cannot establish multi-month seasonality alone.",
+    "Missing wholesale cost of goods sold (COGS), so gross profit margins cannot be calculated.",
+    "Missing customer age, gender, income, and marketing acquisition channel attributes.",
+    "Heavy geographic skew toward United Kingdom (51.41% of revenue) limits international generalization."
+  ]
+}
